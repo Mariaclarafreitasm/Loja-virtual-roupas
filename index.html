@@ -1,0 +1,263 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex - Roupas Esportivas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>Apex</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#treino">Treino</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                </ul>
+                <div class="header-actions">
+                    <div class="search-toggle">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="perfil.html" class="profile-icon" aria-label="Perfil">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="carrinho.html" class="cart-icon" aria-label="Ver carrinho">
+                        <i class="fas fa-bag-shopping"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay">
+        <div class="search-container">
+            <input type="text" placeholder="Buscar tênis, regatas, shorts..." id="searchInput">
+            <button class="search-close"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-label">Lançamento</p>
+                <h1>Mova-se sem limites</h1>
+                <p>Performance moderna com visual minimalista. Para treinos pesados, corridas rápidas e atitude em cada passo.</p>
+                <div class="hero-cta">
+                    <a href="#produtos" class="btn btn-primary">Explorar</a>
+                    <a href="#novidades" class="btn btn-outline">Coleção Nova</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://i.pinimg.com/1200x/e3/61/2f/e3612f05a1dc1fd0e442b0da292c8359.jpg" alt="Atleta com energia">
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="produtos" class="featured">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nova Geração</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="tenis">Tênis</button>
+                    <button class="filter-btn" data-filter="roupas">Roupas</button>
+                    <button class="filter-btn" data-filter="acessorios">Acessórios</button>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <article class="product-card" data-category="tenis">
+                    <div class="product-image">
+                        <img src="https://img.lojasrenner.com.br/item/930870029/original/3.jpg" alt="Tênis Running Preto">
+                        <span class="product-badge">Tênis</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Running Edge</h3>
+                        <p>Leveza e amortecimento para corrida urbana.</p>
+                        <p class="product-price">R$ 399,00</p>
+                    </div>
+                </article>
+                <article class="product-card" data-category="tenis">
+                    <div class="product-image">
+                        <img src="https://img.lojasrenner.com.br/item/930696315/original/3.jpg" alt="Tênis Treino Branco">
+                        <span class="product-badge">Tênis</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Force Trainer</h3>
+                        <p>Estabilidade máxima para treinos intensos.</p>
+                        <p class="product-price">R$ 429,00</p>
+                    </div>
+                </article>
+                <article class="product-card" data-category="roupas">
+                    <div class="product-image">
+                        <img src="https://img.lojasrenner.com.br/item/929092557/original/3.jpg" alt="Camiseta preta esportiva">
+                        <span class="product-badge">Roupas</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Conjunto Esportivo</h3>
+                        <p>Tecido respirável e secagem rápida.</p>
+                        <p class="product-price">R$ 119,00</p>
+                    </div>
+                </article>
+                <article class="product-card" data-category="roupas">
+                    <div class="product-image">
+                        <img src="https://img.lojasrenner.com.br/item/930080473/large/6.jpg" alt="Shorts de treino cinza">
+                        <span class="product-badge">Roupas</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Top Sprint</h3>
+                        <p>Conforto e mobilidade para qualquer treino.</p>
+                        <p class="product-price">R$ 99,00</p>
+                    </div>
+                </article>
+                <article class="product-card" data-category="acessorios">
+                    <div class="product-image">
+                        <img src="https://imgmarketplace.lojasrenner.com.br/20001/3147/7010705207085/7510711013880/0.jpeg" alt="Garrafa de agua preta">
+                        <span class="product-badge">Acessórios</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Garrafa Sport</h3>
+                        <p>Design leve e vedação segura.</p>
+                        <p class="product-price">R$ 49,00</p>
+                    </div>
+                </article>
+                <article class="product-card" data-category="acessorios">
+                    <div class="product-image">
+                        <img src="https://img.lojasrenner.com.br/item/931083422/original/6.jpg" alt="Bolsa de academia preta">
+                        <span class="product-badge">Acessórios</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Meias Training</h3>
+                        <p>Espaço extra com acabamento premium.</p>
+                        <p class="product-price">R$ 179,00</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <div class="category-cards">
+                <div class="category-card" data-category="corrida">
+                    <div class="category-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Corrida</h3>
+                    <p>Velocidade e aderência.</p>
+                </div>
+                <div class="category-card" data-category="musculacao">
+                    <div class="category-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Musculação</h3>
+                    <p>Força com controle.</p>
+                </div>
+                <div class="category-card" data-category="yoga">
+                    <div class="category-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Yoga</h3>
+                    <p>Fluidez e foco.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Section -->
+    <section id="treino" class="training">
+        <div class="container">
+            <div class="training-content">
+                <div class="training-text">
+                    <h2>Equipamentos para seu treino</h2>
+                    <p>Design resistente, tecido tecnológico e acabamento premium para você ir além.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Tecidos respiráveis</li>
+                        <li><i class="fas fa-check"></i> Costura reforçada</li>
+                        <li><i class="fas fa-check"></i> Secagem rápida</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Ver guia completo</a>
+                </div>
+                <div class="training-image">
+                    <img src="https://img.lojasrenner.com.br/item/930455976/original/3.jpg" alt="Treino intenso">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Entre para a equipe</h2>
+            <p>Receba lançamentos e promoções exclusivas direto no seu email.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Seu email" required>
+                <button type="submit">Inscrever</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Apex</h3>
+                    <p>Performance com atitude.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Produtos</h4>
+                        <a href="#">Tênis</a>
+                        <a href="#">Roupas</a>
+                        <a href="#">Acessórios</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Suporte</h4>
+                        <a href="#">Trocas</a>
+                        <a href="#">Devoluções</a>
+                        <a href="#">Contato</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Apex. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Itens do carrinho -->
+            
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

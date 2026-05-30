@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Apex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>Apex</h2>
+                </div>
+                <div class="header-actions" style="gap: 1rem;">
+                    <a href="index.html" class="btn btn-outline">Voltar</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+  <style>
+    :root {
+      --bg: #f7f5f7;
+      --card: #ffffff;
+      --primary: #000000;
+      --primary-dark: #5a1471;
+      --text: #1f1f1f;
+      --muted: #555;
+      --accent: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: min(1200px, 95%);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.06);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, #000000, #000000);
+      display: grid; place-items: center;
+      font-weight: bold; color: #fff;
+    }
+    .brand-name {
+      font-size: 1.35rem; font-weight: 800;
+      letter-spacing: 0.35rem;
+      text-transform: uppercase;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.06);
+      border: 1px solid #eee;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid #545151; border-radius: 8px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    input:focus { border-color: var(--primary); }
+
+    .row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+
+    .buttons {
+      display: flex; gap: 10px; align-items: center;
+      justify-content: flex-end;
+    }
+
+    button {
+      padding: 10px 14px; border-radius: 8px;
+      border: none; cursor: pointer;
+      font-weight: 600;
+    }
+    .btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn.secondary {
+      background: #ffffff; color: #333;
+    }
+    .btn.ghost {
+      background: transparent; border: 1px solid #ccc;
+      color: #111;
+    }
+    .btn.btn-outline, .btn-outline {
+      background: transparent;
+      color: #111827;
+      border: 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn.btn-outline:hover, .btn-outline:hover {
+      background: rgba(17,24,39,0.06);
+    }
+
+    .hidden { display: none; }
+
+    .profileCard {
+      display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center;
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #eee;
+      box-shadow: 0 6px 18px rgba(0,0,0,.04);
+      width: 100%;
+      min-height: 140px;
+    }
+    .profile-details { font-size: 1rem; }
+    .profile-line { margin-bottom: 8px; font-size: 1.05rem; }
+    .profile-line strong { margin-right: 8px; color: #111; font-weight:700; }
+    .profileCard .muted { margin-top: 6px; color: var(--muted); }
+    .avatar {
+      width: 120px; height: 120px; border-radius: 12px;
+      background: #ddd; display: grid; place-items: center;
+      font-size: 40px;
+    }
+    .addressLine { color: #333; }
+    .muted { color: var(--muted); font-size: .95em; }
+
+    @media (max-width: 900px) {
+      .content { grid-template-columns: 1fr; gap: 16px; }
+      .row { grid-template-columns: 1fr; }
+      .buttons { justify-content: flex-start; }
+      .profileCard { grid-template-columns: 96px 1fr; padding: 16px; min-height: 120px; }
+      .avatar { width: 96px; height: 96px; font-size: 32px; border-radius: 10px; }
+      .profile-line { font-size: 1rem; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      .app { width: 100%; padding: 0 8px; }
+      header { padding: 14px 16px; }
+      .brand-name { font-size: 1.05rem; letter-spacing: 0.18rem; }
+
+      /* Empilha avatar acima dos detalhes e centraliza */
+      .profileCard {
+        grid-template-columns: 1fr;
+        text-align: center;
+        align-items: center;
+        padding: 18px;
+      }
+      .avatar {
+        width: 112px;
+        height: 112px;
+        margin: 0 auto 12px auto;
+        border-radius: 12px;
+        font-size: 36px;
+      }
+      .profile-details { margin-top: 0; }
+      .profile-line { font-size: 1rem; }
+      .profileCard .muted { font-size: 0.95rem; }
+
+      .buttons { gap: 8px; }
+      .btn { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-name">Perfil & Acesso</div>
+      </div>
+      <div class="muted" id="statusText" aria-live="polite">Conectando...</div>
+    </header>
+
+    <main class="content" aria-label="Conteúdo principal">
+      <!-- Seção de Login -->
+      <section id="loginSection" class="panel" aria-labelledby="loginTitle" role="region">
+        <h2 id="loginTitle">Entrar na Conta</h2>
+        <form id="loginForm" autocomplete="on">
+          <div>
+            <label for="loginEmail">E-mail</label>
+            <input type="email" id="loginEmail" placeholder="seuemail@exemplo.com" required />
+          </div>
+          <div>
+            <label for="loginPassword">Senha</label>
+            <input type="password" id="loginPassword" placeholder="Sua senha" required />
+          </div>
+          <div class="buttons" aria-label="Ações de login">
+            <button type="button" class="btn ghost" id="toRegisterBtn">Criar Conta</button>
+            <button type="submit" class="btn">Entrar</button>
+          </div>
+          <p class="muted" style="margin:8px 0 0 0;">
+            Não tem uma conta? Clique em Criar Conta para se cadastrar e fornecer seu endereço.
+          </p>
+        </form>
+      </section>
+
+      <!-- Seção de Cadastro -->
+      <section id="registerSection" class="panel hidden" aria-labelledby="registerTitle" role="region">
+        <h2 id="registerTitle">Criar Conta</h2>
+        <form id="registerForm" autocomplete="on">
+          <div class="row">
+            <div>
+              <label for="regName">Nome</label>
+              <input type="text" id="regName" placeholder="Seu nome completo" required />
+            </div>
+            <div>
+              <label for="regEmail">E-mail</label>
+              <input type="email" id="regEmail" placeholder="seuemail@exemplo.com" required />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="regPassword">Senha</label>
+              <input type="password" id="regPassword" placeholder="Senha" required />
+            </div>
+            <div>
+              <label for="regConfirmPassword">Confirmar Senha</label>
+              <input type="password" id="regConfirmPassword" placeholder="Confirme a senha" required />
+            </div>
+          </div>
+
+          <hr style="border:none; height:1px; background:#eee; margin:12px 0;" />
+
+          <div class="row">
+            <div>
+              <label for="regStreet">Rua / Logradouro</label>
+              <input type="text" id="regStreet" placeholder="Rua Exemplo" required />
+            </div>
+            <div>
+              <label for="regNumber">Número</label>
+              <input type="text" id="regNumber" placeholder="Ex: 123" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="regCity">Cidade</label>
+              <input type="text" id="regCity" placeholder="Cidade" required />
+            </div>
+            <div>
+              <label for="regState">Estado</label>
+              <input type="text" id="regState" placeholder="Estado" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="regZip">CEP</label>
+              <input type="text" id="regZip" placeholder="CEP" required />
+            </div>
+            <div>
+              <label for="regCountry">País</label>
+              <input type="text" id="regCountry" placeholder="País" required />
+            </div>
+          </div>
+
+          <div class="buttons" aria-label="Ações de cadastro">
+            <button type="button" class="btn secondary" id="backToLoginBtn">Voltar ao Login</button>
+            <button type="submit" class="btn">Cadastrar</button>
+          </div>
+
+          <p class="muted" style="margin:8px 0 0 0;">
+            Informe seu endereço para facilitar entregas futuras.
+          </p>
+        </form>
+      </section>
+
+      <!-- Seção de Perfil -->
+      <section id="profileSection" class="panel hidden" aria-labelledby="profileTitle" role="region" aria-live="polite">
+        <h2 id="profileTitle">Perfil</h2>
+
+        <div class="profileCard" id="profileCard">
+          <div class="avatar" aria-label="Avatar do usuário">M</div>
+          <div class="profile-details">
+            <div class="profile-line"><strong>Nome:</strong> <span id="profileName"></span></div>
+            <div class="profile-line"><strong>E-mail:</strong> <span id="profileEmail"></span></div>
+            <div class="muted" id="profileJoined" aria-live="polite" style="margin-top:6px;">
+              Conta criada com sucesso
+            </div>
+            <div class="muted" id="profileAddressDisplay" style="margin-top:6px; margin-top:6px;">
+              Endereço: <span id="profileAddress"></span>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border:none; height:1px; background:#eee; margin:14px 0;" />
+
+        <!-- Editor de Endereço -->
+        <div id="addressEditor" class="hidden" aria-label="Editor de endereço">
+          <h3 style="margin:0 0 8px 0;">Atualizar Endereço</h3>
+          <form id="updateAddressForm">
+            <div class="row">
+              <div>
+                <label for="editStreet">Rua / Logradouro</label>
+                <input type="text" id="editStreet" required />
+              </div>
+              <div>
+                <label for="editNumber">Número</label>
+                <input type="text" id="editNumber" required />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="editCity">Cidade</label>
+                <input type="text" id="editCity" required />
+              </div>
+              <div>
+                <label for="editState">Estado</label>
+                <input type="text" id="editState" required />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="editZip">CEP</label>
+                <input type="text" id="editZip" required />
+              </div>
+              <div>
+                <label for="editCountry">País</label>
+                <input type="text" id="editCountry" required />
+              </div>
+            </div>
+            <div class="buttons" aria-label="Ações de endereço">
+              <button type="button" class="btn ghost" id="cancelAddressEditBtn">Cancelar</button>
+              <button type="submit" class="btn">Salvar Endereço</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="buttons" style="margin-top:12px;">
+          <button id="btnShowAddressEditor" class="btn secondary" type="button">Atualizar Endereço</button>
+          <button id="logoutBtn" class="btn" type="button" style="margin-left:auto;">Sair</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Nota de segurança
+    // Este é um protótipo frontend. Em produção, use backend com autenticação segura
+    // e senhas hashed, tokens, HTTPS, validações server-side.
+
+    // Elementos
+    const loginSection = document.getElementById('loginSection');
+    const registerSection = document.getElementById('registerSection');
+    const profileSection = document.getElementById('profileSection');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const toRegisterBtn = document.getElementById('toRegisterBtn');
+    const backToLoginBtn = document.getElementById('backToLoginBtn');
+    const toLoginText = document.getElementById('statusText');
+
+    const profileName = document.getElementById('profileName');
+    const profileEmail = document.getElementById('profileEmail');
+    const profileAddress = document.getElementById('profileAddress');
+    const profileCard = document.getElementById('profileCard');
+    const profileSectionEl = document.getElementById('profileSection');
+    const profileJoined = document.getElementById('profileJoined');
+    const profileAddressDisplay = document.getElementById('profileAddressDisplay');
+    const statusText = document.getElementById('statusText');
+
+    const loginEmail = document.getElementById('loginEmail');
+    const loginPassword = document.getElementById('loginPassword');
+
+    // Cadastro
+    const regName = document.getElementById('regName');
+    const regEmail = document.getElementById('regEmail');
+    const regPassword = document.getElementById('regPassword');
+    const regConfirmPassword = document.getElementById('regConfirmPassword');
+    const regStreet = document.getElementById('regStreet');
+    const regNumber = document.getElementById('regNumber');
+    const regCity = document.getElementById('regCity');
+    const regState = document.getElementById('regState');
+    const regZip = document.getElementById('regZip');
+    const regCountry = document.getElementById('regCountry');
+
+    // Endereço no perfil
+    const btnShowAddressEditor = document.getElementById('btnShowAddressEditor');
+    const addressEditor = document.getElementById('addressEditor');
+    const cancelAddressEditBtn = document.getElementById('cancelAddressEditBtn');
+    const updateAddressForm = document.getElementById('updateAddressForm');
+
+    // Campos de edição de endereço
+    const editStreet = document.getElementById('editStreet');
+    const editNumber = document.getElementById('editNumber');
+    const editCity = document.getElementById('editCity');
+    const editState = document.getElementById('editState');
+    const editZip = document.getElementById('editZip');
+    const editCountry = document.getElementById('editCountry');
+
+    // Logout
+    const logoutBtnList = document.querySelectorAll('#logoutBtn');
+
+    // Helpers de estado
+    const STORAGE_USER = 'registeredUser';
+    const STORAGE_CURRENT = 'currentUser';
+
+    function show(section) {
+      // Esconder todas as seções com a classe "panel" que ainda não foram ocultadas
+      document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+      section.classList.remove('hidden');
+    }
+
+    function setStatus(msg) {
+      statusText.textContent = msg;
+    }
+
+    function renderProfile(user) {
+      profileName.textContent = user.name;
+      profileEmail.textContent = user.email;
+      const addr = user.address;
+      const fullAddress = [
+        addr.street, addr.number, addr.city, addr.state, addr.zip, addr.country
+      ].filter(Boolean).join(', ');
+      profileAddress.textContent = fullAddress || '';
+      profileJoined.textContent = user.createdAt ? `Conta criada em ${new Date(user.createdAt).toLocaleDateString('pt-BR')}` : 'Conta criada';
+      profileAddressDisplay.textContent = fullAddress ? `Endereço: ${fullAddress}` : 'Endereço não informado';
+      // Preencher editor com dados existentes
+      editStreet.value = addr.street || '';
+      editNumber.value = addr.number || '';
+      editCity.value = addr.city || '';
+      editState.value = addr.state || '';
+      editZip.value = addr.zip || '';
+      editCountry.value = addr.country || '';
+    }
+
+    function loadCurrentUser() {
+      const raw = localStorage.getItem(STORAGE_CURRENT);
+      return raw ? JSON.parse(raw) : null;
+    }
+
+    function saveCurrentUser(user) {
+      localStorage.setItem(STORAGE_CURRENT, JSON.stringify(user));
+    }
+
+    // Eventos
+    toRegisterBtn.addEventListener('click', () => {
+      show(registerSection);
+      setStatus('Cadastre-se preenchendo os campos abaixo.');
+    });
+
+    backToLoginBtn.addEventListener('click', () => {
+      show(loginSection);
+      setStatus('Entre com sua conta.');
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value;
+
+      const registered = JSON.parse(localStorage.getItem(STORAGE_USER));
+
+      if (!registered) {
+        alert('Nenhuma conta cadastrada. Crie uma conta.');
+        return;
+      }
+
+      if (email !== registered.email) {
+        alert('E-mail não encontrado. Verifique seus dados ou cadastre-se.');
+        return;
+      }
+
+      if (password !== registered.password) {
+        alert('Senha incorreta.');
+        return;
+      }
+
+      // Autenticação bem-sucedida (simulação)
+      const currentUser = {
+        name: registered.name,
+        email: registered.email,
+        address: registered.address,
+        createdAt: new Date().toISOString()
+      };
+      saveCurrentUser(currentUser);
+      renderProfile(currentUser);
+      show(profileSection);
+      setStatus('Você está logado.');
+    });
+
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = regName.value.trim();
+      const email = regEmail.value.trim();
+      const password = regPassword.value;
+      const confirm = regConfirmPassword.value;
+
+      // Validação básica
+      if (!name || !email || !password || !confirm) {
+        alert('Preencha todos os campos.');
+        return;
+      }
+      if (password !== confirm) {
+        alert('Senhas não conferem.');
+        return;
+      }
+
+      // Endereço
+      const street = regStreet.value.trim();
+      const number = regNumber.value.trim();
+      const city = regCity.value.trim();
+      const state = regState.value.trim();
+      const zip = regZip.value.trim();
+      const country = regCountry.value.trim();
+
+      if (!street || !number || !city || !state || !zip || !country) {
+        alert('Preencha o endereço completo.');
+        return;
+      }
+
+      const address = { street, number, city, state, zip, country };
+      // Gravando usuário cadastrado (nota de segurança: não utilize senha em texto em produção)
+      const registeredUser = { name, email, password, address, createdAt: new Date().toISOString() };
+      localStorage.setItem(STORAGE_USER, JSON.stringify(registeredUser));
+      // Opcional: logar o usuário logo após o cadastro
+      const currentUser = { name, email, address, createdAt: registeredUser.createdAt };
+      saveCurrentUser(currentUser);
+
+      renderProfile(currentUser);
+      show(profileSection);
+      setStatus('Cadastro concluído. Você está logado.');
+    });
+
+    // Mostrar editor de endereço
+    btnShowAddressEditor.addEventListener('click', () => {
+      addressEditor.classList.remove('hidden');
+    });
+
+    cancelAddressEditBtn.addEventListener('click', () => {
+      addressEditor.classList.add('hidden');
+    });
+
+    updateAddressForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const current = loadCurrentUser();
+      if (!current) return;
+
+      // Atualizar endereço no usuário atual
+      const updatedAddr = {
+        street: editStreet.value.trim(),
+        number: editNumber.value.trim(),
+        city: editCity.value.trim(),
+        state: editState.value.trim(),
+        zip: editZip.value.trim(),
+        country: editCountry.value.trim()
+      };
+
+      // Atualizar no registro armazenado
+      const registeredRaw = localStorage.getItem(STORAGE_USER);
+      if (registeredRaw) {
+        const registered = JSON.parse(registeredRaw);
+        registered.address = updatedAddr;
+        localStorage.setItem(STORAGE_USER, JSON.stringify(registered));
+
+        // Atualizar currentUser
+        current.address = updatedAddr;
+        saveCurrentUser(current);
+
+        // Re-render perfil
+        renderProfile(current);
+        profileJoined.textContent = `Endereço atualizado em ${new Date().toLocaleDateString('pt-BR')}`;
+        addressEditor.classList.add('hidden');
+        show(profileSection);
+      }
+    });
+
+    // Logout simples
+    logoutBtnList.forEach(btn => btn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_CURRENT);
+      setStatus('Deslogado.');
+      show(loginSection);
+    }));
+
+    // Inicialização na carga
+    window.addEventListener('DOMContentLoaded', () => {
+      // Se já há usuário logado, exibe o perfil
+      const currentUser = loadCurrentUser();
+      if (currentUser) {
+        renderProfile(currentUser);
+        show(profileSection);
+        setStatus('Bem-vindo de volta!');
+      } else {
+        // Senão, mostra login
+        show(loginSection);
+        setStatus('Entre para continuar.');
+      }
+    });
+  </script>
+</body>
+</html>
+</body>
+</html>
