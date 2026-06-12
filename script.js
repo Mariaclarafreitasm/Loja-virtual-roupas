@@ -29,3 +29,22 @@ document.addEventListener('keydown', (event) => {
         closeSearch();
     }
 });
+const hamburger = document.querySelector('.hamburger');
+const sidebarMenu = document.getElementById('sidebarMenu');
+const closeMenu = document.getElementById('closeMenu');
+const overlay = document.getElementById('overlay');
+
+hamburger.addEventListener('click', () => {
+    sidebarMenu.classList.add('active');
+    overlay.classList.add('active');
+});
+
+closeMenu.addEventListener('click', () => {
+    sidebarMenu.classList.remove('active');
+    overlay.classList.remove('active');
+});
+
+overlay.addEventListener('click', () => {
+    sidebarMenu.classList.remove('active');
+    overlay.classList.remove('active');
+});

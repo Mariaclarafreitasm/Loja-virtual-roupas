@@ -13,9 +13,17 @@
     <header class="header">
         <nav class="navbar">
             <div class="nav-container">
-                <div class="logo">
-                    <h2>Apex</h2>
-                </div>
+                <div class="logo-container">
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="logo">
+        <h2>Apex</h2>
+    </div>
+</div>
                 <ul class="nav-menu">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#produtos">Produtos</a></li>
@@ -34,14 +42,24 @@
                         <span class="cart-count">0</span>
                     </a>
                 </div>
-                <div class="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
             </div>
         </nav>
     </header>
+    <div class="sidebar-menu" id="sidebarMenu">
+    <div class="sidebar-header">
+        <h3>Categorias</h3>
+        <button id="closeMenu">&times;</button>
+    </div>
+
+    <ul>
+        <li><a href="#produtos">Todos os Produtos</a></li>
+        <li><a href="#" data-filter="tenis">Tênis</a></li>
+        <li><a href="#" data-filter="roupas">Roupas</a></li>
+        <li><a href="#" data-filter="acessorios">Acessórios</a></li>
+    </ul>
+</div>
+
+<div class="overlay" id="overlay"></div>
 
     <!-- Search Overlay -->
     <div class="search-overlay">
